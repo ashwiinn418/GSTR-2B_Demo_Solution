@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GUIDE } from "@/lib/guidance";
 import { matchSampleData } from "@/lib/sample-data";
 import type { MatchResult } from "@/lib/types";
+import { FutureScope } from "./_components/future-scope/future-scope";
 import { HeroPreview } from "./_components/hero-preview";
 import { SiteHeader } from "./_components/site-header";
 import { PauseLoops, StepLoops, StepPanel } from "./_components/step-panel";
@@ -204,6 +205,8 @@ export default function Home() {
             </dl>
           </div>
         </section>
+
+        <FutureScope />
 
         <section aria-labelledby="try-heading" className="bg-brand-deep text-white">
           <div className={`py-16 lg:py-24 ${WIDTH}`}>

@@ -11,6 +11,7 @@ GST accountant / CA-firm staff reviewing one client's GSTIN for one month.
 ## Scope (v1)
 IN: upload 2 CSVs → match → summary → review queue → audit log & sign-off export.
 OUT: GSTR-1 filing, GST portal/GSP APIs, logins, multi-client, client upload portal, real 2B JSON import.
+(The client app on the How it works page is a concept only, labelled "not built yet".)
 
 ## Hosting constraints (Vercel)
 - Everything runs in the browser. No backend, no database, no API routes, no env secrets.

@@ -74,3 +74,12 @@ Result: each panel loops while on screen and rests 2 seconds on the finished dra
 > places. Do not force green font colour everywhere.
 
 Result: shared nav and dots on both pages, dark green for main buttons and accents, near-black and grey for the rest.
+
+## 9. Client app concept section (25 Dec 2026)
+
+> Add one section to the How it works page showing the future client app as a concept: clients send bills to their CA from
+> their phone, so data arrives on time and in one format. It must read clearly as NOT BUILT. Text and four clickable rows on
+> the left, a phone mockup with four screens (capture, check, this month, sent) on the right. Advances every 4s, pauses on
+> hover or focus, works as a tablist, and shows four still phones under reduced motion.
+
+(Shortened from a detailed spec.) Result: `src/app/_components/future-scope/`, with all copy in `src/content/future-scope.ts`.

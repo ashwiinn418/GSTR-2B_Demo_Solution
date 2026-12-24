@@ -37,7 +37,7 @@ export function HeroPreview({
       href="/app"
       aria-hidden="true"
       tabIndex={-1}
-      className="block overflow-hidden rounded-2xl border border-line bg-white text-left text-sm shadow-[0_24px_60px_-24px_rgb(23_25_24/0.3)] transition-colors hover:border-ink"
+      className="block overflow-hidden rounded-2xl border border-line bg-white text-left text-sm transition-colors hover:border-ink"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
         <span className="font-semibold">ITC Sign-off</span>
