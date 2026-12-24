@@ -44,7 +44,7 @@ export const futureScope = {
     reading: "Reading bill…",
     fields: [
       { label: "Supplier", value: "Sharma Steel Traders" },
-      { label: "GSTIN", value: "27AABCS1234F1Z5" },
+      { label: "GSTIN", value: "27AABCS1234F1ZR" },
       { label: "Invoice", value: "INV/24/118 · 04 Nov 2026" },
       { label: "Total", value: "₹1,18,000 (₹18,000 GST)" },
     ],
@@ -52,7 +52,7 @@ export const futureScope = {
     /** Printed on the drawn bill. */
     bill: {
       supplier: "Sharma Steel Traders",
-      gstin: "GSTIN 27AABCS1234F1Z5",
+      gstin: "GSTIN 27AABCS1234F1ZR",
       invoiceNo: "INV/24/118",
       date: "04/11/2026",
       total: "₹1,18,000",
@@ -63,7 +63,7 @@ export const futureScope = {
     title: "Check the details",
     before: [
       { label: "Supplier", value: "Sharma Steel Traders" },
-      { label: "GSTIN", value: "27AABCS1234F1Z5" },
+      { label: "GSTIN", value: "27AABCS1234F1ZR" },
       { label: "Invoice", value: "INV/24/118" },
     ],
     unsure: {
