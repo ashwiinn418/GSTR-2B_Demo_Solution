@@ -83,3 +83,11 @@ Result: shared nav and dots on both pages, dark green for main buttons and accen
 > hover or focus, works as a tablist, and shows four still phones under reduced motion.
 
 (Shortened from a detailed spec.) Result: `src/app/_components/future-scope/`, with all copy in `src/content/future-scope.ts`.
+
+## 10. README for reviewers (25 Dec 2026)
+
+> Write README.md for reviewers, skimmable, with short sections: what it is, the problem from research, approach, matching
+> rules, design decisions, how to run and deploy, limitations, future scope, and links to prompts.md and ai-mistakes.md.
+> Then run tests and the build, check / and /app for console errors, list anything that could break on Vercel, and commit.
+
+Result: README.md. Also checked with a clean clone, `npm ci` and a fresh build.
