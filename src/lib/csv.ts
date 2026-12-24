@@ -29,6 +29,8 @@ export function toInvoice<R extends RawTwoBRow>(raw: R, rowNo: number): Invoice<
     parsedDate: parseDate(raw["Invoice Date"]),
     taxable: parseAmount(raw["Taxable Value"]),
     tax: sumTax(raw.IGST, raw.CGST, raw.SGST),
+    igst: sumTax(raw.IGST),
+    cgstSgst: sumTax(raw.CGST, raw.SGST),
   };
 }
 

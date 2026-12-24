@@ -1,21 +1,28 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { formatDate, formatINR, formatTimestamp, wholeRupees } from "@/lib/format";
+import { formatDate, formatINR, formatTaxHeads, formatTimestamp } from "@/lib/format";
+import { guidanceFor } from "@/lib/guidance";
 import {
   CHOICES,
   cleaningNote,
   decide,
   describe,
   followsSuggestion,
-  itcTotals,
+  rowAnchor,
   type Choice,
   type Decision,
   type ReviewState,
 } from "@/lib/review";
 import type { DiffField, Invoice, MatchResult } from "@/lib/types";
-import { AnimatedNumber } from "./animated-number";
-import { CHOICE_COLOR, CHOICE_LABEL, STATUS_COLOR, STATUS_LABEL } from "./status";
+import {
+  CHOICE_COLOR,
+  CHOICE_EFFECT,
+  CHOICE_LABEL,
+  STATUS_COLOR,
+  STATUS_LABEL,
+} from "./status";
+import { StepHeading } from "./step-heading";
 import { update } from "./use-review";
 
 export function ReviewQueue({
@@ -27,29 +34,29 @@ export function ReviewQueue({
 }) {
   const doubtful = results.filter((r) => r.status !== "HIGH CONFIDENCE");
   const left = doubtful.filter((r) => !state.decisions[r.id]).length;
-  const itc = itcTotals(results, state);
 
   return (
-    <section aria-labelledby="queue-heading">
-      <h2 id="queue-heading" className="text-lg font-semibold">
+    <section aria-labelledby="queue-heading" className="section">
+      <StepHeading id="queue-heading" done={doubtful.length > 0 && left === 0}>
         4. Review queue
-      </h2>
-      {/* Stays in view so each decision can be seen changing the totals. */}
-      <div className="sticky top-0 z-10 mt-1 flex flex-wrap gap-x-6 gap-y-1 bg-white py-3 text-sm">
-        <p role="status">
-          {doubtful.length === 0
-            ? "No doubtful invoices this month."
-            : left === 0
-              ? `All ${doubtful.length} doubtful invoices are decided.`
-              : `${left} of ${doubtful.length} doubtful invoices left to decide.`}
-        </p>
-        <p className="tabular-nums">
-          Ready <AnimatedNumber value={itc.ready} format={wholeRupees} />
-        </p>
-        <p className="tabular-nums">
-          At risk <AnimatedNumber value={itc.atRisk} format={wholeRupees} />
-        </p>
-      </div>
+      </StepHeading>
+      <p className="mt-1 text-sm">
+        {doubtful.length === 0
+          ? "No doubtful invoices this month."
+          : left === 0
+            ? `All ${doubtful.length} doubtful invoices are decided.`
+            : `${left} of ${doubtful.length} doubtful invoices left to decide. The suggested button has a dark border.`}
+      </p>
+      {doubtful.length > 0 && (
+        <dl className="mt-4 mb-6 grid gap-x-10 gap-y-1 rounded-xl bg-tint p-4 text-sm lg:grid-cols-2">
+          {CHOICES.map((choice) => (
+            <div key={choice}>
+              <dt className="inline font-semibold">{choice}:</dt>{" "}
+              <dd className="inline">{CHOICE_EFFECT[choice]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {doubtful.length > 0 && (
         <ul className="border-t border-line">
           {doubtful.map((r) => (
@@ -87,13 +94,16 @@ function QueueRow({ result, decision }: { result: MatchResult; decision?: Decisi
   }
 
   return (
-    <li className="border-b border-line py-4">
+    <li
+      id={rowAnchor(result)}
+      className="scroll-mt-28 border-b border-line py-5 last:border-b-0 last:pb-0 sm:scroll-mt-20"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 className="min-w-0 font-semibold break-words">
           {vendor}, {invoiceNo || "no invoice number"}
         </h3>
         <p
-          className={`text-sm font-semibold transition-colors duration-700 ease-settle motion-reduce:transition-none ${
+          className={`pill transition-colors duration-700 ease-settle motion-reduce:transition-none ${
             decision ? CHOICE_COLOR[decision.choice] : STATUS_COLOR[result.status]
           }`}
         >
@@ -138,11 +148,18 @@ function QueueRow({ result, decision }: { result: MatchResult; decision?: Decisi
           <div className="grid gap-x-10 gap-y-4 pt-3 pb-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <Comparison result={result} />
             <div>
-              <ul className="space-y-1 text-sm">
+              <h4 className="text-sm font-semibold">Why it is here</h4>
+              <ul className="mt-1 space-y-1 text-sm">
                 {result.reasons.map((reason) => (
                   <li key={reason}>{reason}</li>
                 ))}
                 {cleaned && <li>{cleaned}</li>}
+              </ul>
+              <h4 className="mt-3 text-sm font-semibold">What to do</h4>
+              <ul className="mt-1 space-y-1 text-sm">
+                {guidanceFor(result).map((todo) => (
+                  <li key={todo}>{todo}</li>
+                ))}
               </ul>
               <p className="mt-3 text-sm">
                 Suggested: <strong>{result.suggestedAction}</strong>
@@ -216,39 +233,44 @@ const FIELDS: { field: DiffField; label: string; show: (inv: Invoice) => string 
     label: "Tax",
     show: (i) => amount(i.tax, [i.raw.IGST, i.raw.CGST, i.raw.SGST].join(" / ")),
   },
+  { field: "taxHead", label: "Tax head", show: (i) => formatTaxHeads(i.igst, i.cgstSgst) },
 ];
 
 function Comparison({ result }: { result: MatchResult }) {
   const { book, twoB, diffFields } = result;
   return (
-    <table className="grid-table table-fixed self-start [&_th:first-child]:pl-2">
-      <caption className="sr-only">Books compared with GSTR-2B</caption>
-      <thead>
-        <tr>
-          <th scope="col" className="w-[28%]">
-            Field
-          </th>
-          <th scope="col">Books</th>
-          <th scope="col">GSTR-2B</th>
-        </tr>
-      </thead>
-      <tbody>
-        {FIELDS.map(({ field, label, show }) => {
-          const differs = diffFields.includes(field);
-          const cell = `break-words tabular-nums ${differs ? "font-semibold" : ""}`;
-          return (
-            <tr key={field} className={differs ? "bg-review-bg" : ""}>
-              <th scope="row" className="font-normal!">
-                {label}
-                {differs && <span className="block font-semibold text-review">Differs</span>}
-              </th>
-              <td className={cell}>{book ? show(book) : <Absent>Not in books</Absent>}</td>
-              <td className={cell}>{twoB ? show(twoB) : <Absent>Not in 2B</Absent>}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="self-start overflow-hidden rounded-xl border border-line">
+      <table className="grid-table table-fixed [&_th:first-child]:pl-3 [&_thead]:bg-tint [&_tr:last-child>*]:border-b-0 [&_thead_th]:border-b!">
+        <caption className="sr-only">Books compared with GSTR-2B</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-[28%]">
+              Field
+            </th>
+            <th scope="col">Books</th>
+            <th scope="col">GSTR-2B</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FIELDS.map(({ field, label, show }) => {
+            const differs = diffFields.includes(field);
+            // Only worth a row when it is the problem.
+            if (field === "taxHead" && !differs) return null;
+            const cell = `break-words tabular-nums ${differs ? "font-semibold" : ""}`;
+            return (
+              <tr key={field} className={differs ? "bg-review-bg" : ""}>
+                <th scope="row" className="font-normal!">
+                  {label}
+                  {differs && <span className="block font-semibold text-review">Differs</span>}
+                </th>
+                <td className={cell}>{book ? show(book) : <Absent>Not in books</Absent>}</td>
+                <td className={cell}>{twoB ? show(twoB) : <Absent>Not in 2B</Absent>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

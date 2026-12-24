@@ -11,6 +11,7 @@ import {
   type UploadedFile,
 } from "@/lib/review";
 import { ConfirmButton } from "./confirm-button";
+import { StepHeading } from "./step-heading";
 import { update } from "./use-review";
 
 const SAMPLE_MONTH = "2026-11";
@@ -63,10 +64,7 @@ export function Upload({ state, today }: { state: ReviewState; today: string }) 
     return true;
   }
 
-  async function compare(
-    load: () => Promise<[UploadedFile, UploadedFile]>,
-    forMonth: string,
-  ) {
+  async function compare(load: () => Promise<[UploadedFile, UploadedFile]>, forMonth: string) {
     setErrors([]);
     if (!saveName()) return;
     try {
@@ -103,10 +101,10 @@ export function Upload({ state, today }: { state: ReviewState; today: string }) 
   const showFiles = !state.files || replacing;
 
   return (
-    <section aria-labelledby="upload-heading">
-      <h2 id="upload-heading" className="text-lg font-semibold">
+    <section aria-labelledby="upload-heading" className="section">
+      <StepHeading id="upload-heading" done={!showFiles}>
         1. Upload
-      </h2>
+      </StepHeading>
 
       <div className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <div>
@@ -117,7 +115,7 @@ export function Upload({ state, today }: { state: ReviewState; today: string }) 
                 if (saveName()) setErrors([]);
               }}
             >
-              <label htmlFor="reviewer" className="text-sm font-semibold">
+              <label htmlFor="reviewer" className="block text-sm font-semibold">
                 Your name
               </label>
               <div className="mt-1 flex gap-2">
@@ -154,7 +152,7 @@ export function Upload({ state, today }: { state: ReviewState; today: string }) 
         </div>
 
         <div>
-          <label htmlFor="month" className="text-sm font-semibold">
+          <label htmlFor="month" className="block text-sm font-semibold">
             Month
           </label>
           <select
@@ -256,7 +254,7 @@ function FileInput({
 }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="text-sm font-semibold">
+      <label htmlFor={id} className="block text-sm font-semibold">
         {label}
       </label>
       <input

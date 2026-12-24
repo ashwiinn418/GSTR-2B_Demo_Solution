@@ -35,25 +35,25 @@ export function Summary({
   const overdue = daysToDue(state.month, today) < 0;
 
   return (
-    <section aria-labelledby="summary-heading">
-      <h2 id="summary-heading" className="text-lg font-semibold">
+    <section aria-labelledby="summary-heading" className="section">
+      <h2 id="summary-heading" className="text-xl font-semibold tracking-tight">
         2. Summary for {formatMonth(state.month)}
       </h2>
 
-      <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
-        <div>
+      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="rounded-xl bg-ok-bg p-4">
           <dt className="text-sm">ITC ready to claim</dt>
-          <dd className="text-2xl font-semibold tabular-nums text-ok">
+          <dd className="text-2xl font-semibold tabular-nums">
             <AnimatedNumber value={itc.ready} format={wholeRupees} />
           </dd>
         </div>
-        <div>
+        <div className="rounded-xl bg-review-bg p-4">
           <dt className="text-sm">ITC at risk</dt>
-          <dd className="text-2xl font-semibold tabular-nums text-review">
+          <dd className="text-2xl font-semibold tabular-nums">
             <AnimatedNumber value={itc.atRisk} format={wholeRupees} />
           </dd>
         </div>
-        <div>
+        <div className={`rounded-xl p-4 ${overdue ? "bg-missing-bg" : "bg-tint"}`}>
           <dt className="text-sm">GSTR-3B due {dueDateText(state.month)}</dt>
           <dd
             className={`text-2xl font-semibold tabular-nums ${overdue ? "text-missing" : ""}`}
@@ -71,7 +71,7 @@ export function Summary({
         (rejected, or tax above the 2B amount).
       </p>
 
-      <table className="grid-table mt-5 max-w-xl">
+      <table className="grid-table mt-6 [&_td]:align-middle max-w-xl">
         <thead>
           <tr>
             <th scope="col">Result</th>
@@ -86,8 +86,8 @@ export function Summary({
         <tbody>
           {STATUSES.map((status) => (
             <tr key={status}>
-              <th scope="row" className={STATUS_COLOR[status]}>
-                {STATUS_LABEL[status]}
+              <th scope="row">
+                <span className={`pill ${STATUS_COLOR[status]}`}>{STATUS_LABEL[status]}</span>
               </th>
               <td className="num">{results.filter((r) => r.status === status).length}</td>
               <td className="num">

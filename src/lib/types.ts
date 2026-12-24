@@ -28,6 +28,9 @@ export interface Invoice<R extends RawTwoBRow = RawTwoBRow> {
   taxable: number | null;
   /** IGST + CGST + SGST in rupees, or null when any of them could not be read. */
   tax: number | null;
+  /** The two halves of `tax`: inter-state, and intra-state (CGST + SGST). */
+  igst: number | null;
+  cgstSgst: number | null;
 }
 
 export type BookInvoice = Invoice<RawBookRow>;
@@ -48,7 +51,7 @@ export type SuggestedAction =
   | "Record or reject"
   | "Confirm business use";
 
-export type DiffField = "invoiceNo" | "date" | "taxable" | "tax";
+export type DiffField = "invoiceNo" | "date" | "taxable" | "tax" | "taxHead";
 
 export interface MatchResult {
   /** Same files in, same ids out, so saved decisions can be re-attached. */

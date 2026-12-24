@@ -23,7 +23,11 @@ export function ConfirmButton({
     );
   }
   return (
-    <div role="group" aria-label={question} className="flex flex-wrap items-center gap-2 text-sm">
+    <div
+      role="group"
+      aria-label={question}
+      className="flex flex-wrap items-center gap-2 text-sm"
+    >
       <span>{question}</span>
       <button
         type="button"

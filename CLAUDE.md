@@ -36,6 +36,8 @@ Block on vendor GSTIN. Each 2B row links to at most ONE book row (one-to-one).
 Pass 1 (exact key): same GSTIN + same cleanNo →
    tax & taxable within ±₹1 AND same date → HIGH CONFIDENCE
    else → NEEDS REVIEW with reason ("Tax differs by ₹X (books ₹A, 2B ₹B)", "Date differs: …")
+   Total tax within ±₹1 but under different heads (IGST vs CGST+SGST) → NEEDS REVIEW:
+   "Tax head differs: IGST ₹X in 2B vs CGST+SGST ₹Y in books — check place of supply"
 Pass 2 (probable, leftovers only): same GSTIN + tax within ±₹1 + same date + cleanNo edit distance ≤ 2
    → NEEDS REVIEW: "Probably same invoice, number written differently (A vs B)"
 Leftovers: books only → MISSING IN 2B ("Supplier hasn't reported this invoice")
@@ -58,8 +60,9 @@ Rules decide; text only explains.
 5. Audit log & sign-off: every action (who, when, action, note). Reviewer name asked once. "Sign off month" → export CSV report.
 
 ## UI
-White background, black text, one neutral grey for borders, system font. Plain tables, no cards, no gradients, no icons libraries.
-Simple and functional; design will be revisited later.
+Inter font. Near-black and grey for text, borders and tints. Dark green only for main buttons and accents, not text.
+Lighter green, amber and red only for status. Each step sits in a white rounded panel; buttons are fully rounded.
+Both pages share the same top nav and faint dot texture on white. Plain tables, no colour gradients, no icon libraries. Motion only to explain a change; respect prefers-reduced-motion.
 
 ## Working rules
 - Write/maintain tests for lib/ logic; run `npx vitest run` after every logic change.

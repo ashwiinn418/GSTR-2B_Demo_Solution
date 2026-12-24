@@ -1,4 +1,4 @@
-import { formatDate, formatINR } from "./format";
+import { formatDate, formatINR, formatTaxHeads } from "./format";
 import { isValidGstin } from "./gstin";
 import type {
   BookInvoice,
@@ -73,6 +73,16 @@ function compare({ book, twoB }: Pair): { diffFields: DiffField[]; reasons: stri
         `${label} differs by ${gap} (books ${formatINR(inBooks)}, 2B ${formatINR(in2B)})`,
       );
     }
+  }
+
+  // Same total under a different head, so the total alone would hide it.
+  if (withinTolerance(book.tax, twoB.tax) && !withinTolerance(book.igst, twoB.igst)) {
+    diffFields.push("taxHead");
+    const in2B = formatTaxHeads(twoB.igst, twoB.cgstSgst);
+    const inBooks = formatTaxHeads(book.igst, book.cgstSgst);
+    reasons.push(
+      `Tax head differs: ${in2B} in 2B vs ${inBooks} in books — check place of supply`,
+    );
   }
 
   if (!sameDate(book, twoB)) {

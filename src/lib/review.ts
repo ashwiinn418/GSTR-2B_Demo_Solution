@@ -270,3 +270,34 @@ export function pickRandom<T>(items: T[], count: number, random = Math.random): 
   }
   return picked;
 }
+
+export interface NextStep {
+  text: string;
+  /** Element to jump to, or null when nothing is left to do. */
+  target: string | null;
+}
+
+export const rowAnchor = (result: MatchResult): string => `row-${result.id}`;
+
+/** The one thing the reviewer should do now. */
+export function nextStep(state: ReviewState, results: MatchResult[]): NextStep {
+  const left = undecided(state, results);
+  const high = left.filter((r) => r.status === "HIGH CONFIDENCE").length;
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  if (high > 0) {
+    return {
+      text: `Approve ${plural(high, "high-confidence match", "high-confidence matches")}`,
+      target: "approve",
+    };
+  }
+  if (left.length > 0) {
+    return {
+      text: `Decide ${plural(left.length, "doubtful invoice", "doubtful invoices")}`,
+      target: rowAnchor(left[0]),
+    };
+  }
+  if (!state.signedOff) {
+    return { text: `Sign off ${formatMonth(state.month)}`, target: "sign-off" };
+  }
+  return { text: `${formatMonth(state.month)} is signed off`, target: null };
+}

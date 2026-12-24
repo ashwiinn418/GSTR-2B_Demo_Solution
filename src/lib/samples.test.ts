@@ -36,7 +36,7 @@ const CLEAN = [
 describe("sample files", () => {
   it("parse without errors and use only valid GSTINs", () => {
     expect([...books.errors, ...twoB.errors]).toEqual([]);
-    expect([books.rows.length, twoB.rows.length]).toEqual([25, 23]);
+    expect([books.rows.length, twoB.rows.length]).toEqual([26, 24]);
     for (const row of [...books.rows, ...twoB.rows]) {
       expect(isValidGstin(row.gstin), row.gstin).toBe(true);
     }
@@ -73,6 +73,17 @@ describe("sample files", () => {
       status: "NEEDS REVIEW",
       diffFields: ["tax"],
       reasons: ["Tax differs by ₹1,200 (books ₹3,600, 2B ₹2,400)"],
+      suggestedAction: "Check & accept",
+    });
+  });
+
+  it("same total tax under a different head", () => {
+    expect(one("Sutlej", "SE/0466")).toMatchObject({
+      status: "NEEDS REVIEW",
+      diffFields: ["taxHead"],
+      reasons: [
+        "Tax head differs: IGST ₹4,500 in 2B vs CGST+SGST ₹4,500 in books — check place of supply",
+      ],
       suggestedAction: "Check & accept",
     });
   });
@@ -138,16 +149,16 @@ describe("sample files", () => {
     for (const r of results) counts[r.status] = (counts[r.status] ?? 0) + 1;
     expect(counts).toEqual({
       "HIGH CONFIDENCE": 16,
-      "NEEDS REVIEW": 6,
+      "NEEDS REVIEW": 7,
       "MISSING IN 2B": 3,
       "MISSING IN BOOKS": 1,
     });
     const usedBooks = results.flatMap((r) => (r.book ? [r.book.rowNo] : []));
     const usedTwoB = results.flatMap((r) => (r.twoB ? [r.twoB.rowNo] : []));
-    expect(new Set(usedBooks).size).toBe(25);
-    expect(usedBooks).toHaveLength(25);
-    expect(new Set(usedTwoB).size).toBe(23);
-    expect(usedTwoB).toHaveLength(23);
+    expect(new Set(usedBooks).size).toBe(26);
+    expect(usedBooks).toHaveLength(26);
+    expect(new Set(usedTwoB).size).toBe(24);
+    expect(usedTwoB).toHaveLength(24);
     expect(new Set(results.map((r) => r.id)).size).toBe(results.length);
   });
 
@@ -167,7 +178,7 @@ describe("CSV problems", () => {
     const text = "\uFEFF" + read("gstr-2b.csv").replace(/\n/g, "\r\n") + "\r\n,,,,,,,\r\n";
     const out = parseTwoBCsv(text);
     expect(out.errors).toEqual([]);
-    expect(out.rows).toHaveLength(23);
+    expect(out.rows).toHaveLength(24);
     expect(out.rows[2].raw["Invoice Date"]).toBe("03/11/2026");
   });
 });

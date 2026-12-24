@@ -5,6 +5,7 @@ import { formatTimestamp } from "@/lib/format";
 import { buildReport } from "@/lib/report";
 import { formatMonth, signOff, undecided, type ReviewState } from "@/lib/review";
 import type { MatchResult } from "@/lib/types";
+import { StepHeading } from "./step-heading";
 import { update } from "./use-review";
 
 const FIRST_ENTRIES = 20;
@@ -27,19 +28,17 @@ export function SignOff({ state, results }: { state: ReviewState; results: Match
   const entries = showAll ? newestFirst : newestFirst.slice(0, FIRST_ENTRIES);
 
   return (
-    <section aria-labelledby="signoff-heading">
-      <h2 id="signoff-heading" className="text-lg font-semibold">
+    <section id="sign-off" aria-labelledby="signoff-heading" className="section scroll-mt-28">
+      <StepHeading id="signoff-heading" done={state.signedOff !== null}>
         5. Audit log and sign-off
-      </h2>
+      </StepHeading>
 
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
         {state.signedOff ? (
           <>
             <p role="status">
-              <span className="font-semibold text-ok">
-                {formatMonth(state.month)} signed off
-              </span>{" "}
-              by {state.signedOff.reviewer}, {formatTimestamp(state.signedOff.at)}. Any later
+              <span className="font-semibold">{formatMonth(state.month)} signed off</span> by{" "}
+              {state.signedOff.reviewer}, {formatTimestamp(state.signedOff.at)}. Any later
               change needs a new sign-off.
             </p>
             <button type="button" className="btn" onClick={() => download(state, results)}>
@@ -71,12 +70,7 @@ export function SignOff({ state, results }: { state: ReviewState; results: Match
         )}
       </div>
 
-      <div
-        className="mt-5 overflow-x-auto"
-        tabIndex={0}
-        role="region"
-        aria-label="Audit log"
-      >
+      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Audit log">
         <table className="grid-table min-w-3xl">
           <thead>
             <tr>
@@ -102,9 +96,7 @@ export function SignOff({ state, results }: { state: ReviewState; results: Match
       </div>
       {newestFirst.length > FIRST_ENTRIES && (
         <button type="button" className="btn mt-3" onClick={() => setShowAll(!showAll)}>
-          {showAll
-            ? `Show latest ${FIRST_ENTRIES}`
-            : `Show all ${newestFirst.length} entries`}
+          {showAll ? `Show latest ${FIRST_ENTRIES}` : `Show all ${newestFirst.length} entries`}
         </button>
       )}
     </section>

@@ -38,6 +38,19 @@ describe("pass 1", () => {
     expect(r.diffFields).toEqual(["taxable"]);
   });
 
+  it("names the tax heads the right way round when books has IGST", () => {
+    const [r] = run([{}], [{ IGST: "0", CGST: "900", SGST: "900" }]);
+    expect(r.status).toBe("NEEDS REVIEW");
+    expect(r.reasons).toEqual([
+      "Tax head differs: CGST+SGST ₹1,800 in 2B vs IGST ₹1,800 in books — check place of supply",
+    ]);
+  });
+
+  it("reports only the amount when the total tax differs too", () => {
+    const [r] = run([{}], [{ IGST: "0", CGST: "600", SGST: "600" }]);
+    expect(r.diffFields).toEqual(["tax"]);
+  });
+
   it("does not match across vendors", () => {
     const results = run([{}], [{ "Vendor GSTIN": "29AAGCB7383J1Z4" }]);
     expect(results.map((r) => r.status)).toEqual(["MISSING IN 2B", "MISSING IN BOOKS"]);

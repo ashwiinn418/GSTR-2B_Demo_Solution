@@ -87,7 +87,7 @@ describe("decisions", () => {
 
 describe("sign-off", () => {
   it("is refused while any invoice is undecided", () => {
-    expect(() => signOff(start, results, AT)).toThrow("26 invoices still need a decision");
+    expect(() => signOff(start, results, AT)).toThrow("27 invoices still need a decision");
   });
   it("is withdrawn by a later decision or month change", () => {
     const signed = signOff(finishAll(start), results, AT);
@@ -163,8 +163,8 @@ describe("report", () => {
     expect(rows[1]).toEqual(["Signed off by", "Asha"]);
     const header = rows.findIndex((r) => r[0] === "Vendor");
     const log = rows.findIndex((r) => r[0] === "Audit log");
-    expect(log - header - 2).toBe(26);
-    expect(rows.length - log - 2).toBe(1 + 26 + 1);
+    expect(log - header - 2).toBe(27);
+    expect(rows.length - log - 2).toBe(1 + 27 + 1);
   });
   it("neutralises spreadsheet formulas in notes", () => {
     const csv = buildReport(decide(start, trap, "Reject", "=1+1", AT), results);

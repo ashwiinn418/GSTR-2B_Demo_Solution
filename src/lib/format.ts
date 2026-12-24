@@ -8,6 +8,14 @@ export function formatINR(amount: number): string {
   }).format(amount);
 }
 
+/** Names the heads the tax sits under: "IGST ₹1,800" or "CGST+SGST ₹1,800". */
+export function formatTaxHeads(igst: number | null, cgstSgst: number | null): string {
+  const heads = [];
+  if (igst) heads.push(`IGST ${formatINR(igst)}`);
+  if (cgstSgst) heads.push(`CGST+SGST ${formatINR(cgstSgst)}`);
+  return heads.join(" and ") || "No tax";
+}
+
 /** For headline totals, where paise only add noise. */
 export const wholeRupees = (amount: number): string => formatINR(Math.round(amount));
 

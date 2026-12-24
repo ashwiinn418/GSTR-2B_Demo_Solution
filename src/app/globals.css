@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #171717;
-  --color-muted: #595959;
-  --color-line: #d4d4d4;
+  --color-ink: #171918;
+  --color-muted: #575c59;
+  --color-line: #d8dbd9;
+  /* Dark green is for main actions and accents, never body text. Tints are plain grey.
+     The lighter green, amber and red only mean status. */
+  --color-brand: #17483a;
+  --color-brand-deep: #0f3329;
+  --color-tint: #f3f4f3;
   --color-ok: #17693a;
+  --color-ok-bg: #e4f4ea;
   --color-review: #8a5300;
   --color-review-bg: #fff3d6;
   --color-missing: #b3261e;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-missing-bg: #fdebe9;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Hairline's clock for a discrete change: one long ease-out. */
   --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -26,16 +33,26 @@ body {
 
 @layer components {
   .btn {
-    @apply min-h-10 cursor-pointer rounded border border-line bg-white px-3 py-2 text-sm hover:border-ink disabled:cursor-not-allowed disabled:text-muted disabled:hover:border-line;
+    @apply min-h-10 cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-ink disabled:cursor-not-allowed disabled:text-muted disabled:hover:border-line;
   }
   .btn-strong {
-    @apply border-ink font-semibold;
+    @apply border-ink bg-tint font-semibold hover:bg-ink hover:text-white;
   }
   .btn-primary {
-    @apply border-ink bg-ink font-semibold text-white hover:bg-black disabled:border-line disabled:bg-white disabled:text-muted;
+    @apply border-brand bg-brand font-semibold text-white hover:border-brand-deep hover:bg-brand-deep disabled:border-line disabled:bg-white disabled:text-muted;
   }
   .field {
-    @apply min-h-10 w-full rounded border border-line bg-white px-3 py-2 text-base sm:text-sm;
+    @apply min-h-10 w-full rounded-xl border border-line bg-white px-3 py-2 text-base sm:text-sm;
+  }
+  /* Faint paper texture for white areas. Kept light enough to read text over. */
+  .dots {
+    background: #ffffff radial-gradient(rgb(23 25 24 / 0.16) 1px, transparent 1.2px) 0 0 / 22px 22px;
+  }
+  .section {
+    @apply rounded-2xl border border-line bg-white p-4 sm:p-6;
+  }
+  .pill {
+    @apply inline-block rounded-full px-3 py-1 text-sm font-semibold;
   }
   .grid-table {
     @apply w-full border-collapse text-left text-sm;

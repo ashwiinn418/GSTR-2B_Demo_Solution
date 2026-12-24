@@ -40,9 +40,9 @@ export function parseAmount(value: string): number | null {
 }
 
 /** Rounded to paise. A blank tax column means zero; unreadable text means null. */
-export function sumTax(igst: string, cgst: string, sgst: string): number | null {
+export function sumTax(...parts: string[]): number | null {
   let total = 0;
-  for (const part of [igst, cgst, sgst]) {
+  for (const part of parts) {
     const amount = part.trim() === "" ? 0 : parseAmount(part);
     if (amount === null) return null;
     total += amount;

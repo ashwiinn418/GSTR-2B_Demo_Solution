@@ -9,6 +9,7 @@ import {
   type ReviewState,
 } from "@/lib/review";
 import type { MatchResult } from "@/lib/types";
+import { StepHeading } from "./step-heading";
 import { update } from "./use-review";
 
 export function BulkApprove({
@@ -29,8 +30,8 @@ export function BulkApprove({
   } else if (left.length === 0) {
     body = (
       <p role="status" className="mt-3 text-sm">
-        <span className="font-semibold text-ok">{high.length} approved</span> by{" "}
-        {approval?.reviewer}, {approval && formatTimestamp(approval.at)}.
+        <span className="font-semibold">{high.length} approved</span> by {approval?.reviewer},{" "}
+        {approval && formatTimestamp(approval.at)}.
       </p>
     );
   } else if (sample) {
@@ -77,10 +78,10 @@ export function BulkApprove({
   }
 
   return (
-    <section aria-labelledby="bulk-heading">
-      <h2 id="bulk-heading" className="text-lg font-semibold">
+    <section id="approve" aria-labelledby="bulk-heading" className="section scroll-mt-28">
+      <StepHeading id="bulk-heading" done={high.length > 0 && left.length === 0}>
         3. Approve high-confidence matches
-      </h2>
+      </StepHeading>
       {body}
       {high.length > 0 && (
         <details className="mt-4 text-sm">
@@ -96,7 +97,12 @@ export function BulkApprove({
 
 function MatchTable({ rows }: { rows: MatchResult[] }) {
   return (
-    <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Matched invoices">
+    <div
+      className="mt-2 overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label="Matched invoices"
+    >
       <table className="grid-table min-w-2xl">
         <thead>
           <tr>
