@@ -45,3 +45,6 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# written by next dev for AI coding tools
+AGENTS.md
