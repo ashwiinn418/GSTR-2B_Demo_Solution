@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #171717;
+  --color-muted: #595959;
+  --color-line: #d4d4d4;
+  --color-ok: #17693a;
+  --color-review: #8a5300;
+  --color-review-bg: #fff3d6;
+  --color-missing: #b3261e;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Hairline's clock for a discrete change: one long ease-out. */
+  --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply min-h-10 cursor-pointer rounded border border-line bg-white px-3 py-2 text-sm hover:border-ink disabled:cursor-not-allowed disabled:text-muted disabled:hover:border-line;
+  }
+  .btn-strong {
+    @apply border-ink font-semibold;
+  }
+  .btn-primary {
+    @apply border-ink bg-ink font-semibold text-white hover:bg-black disabled:border-line disabled:bg-white disabled:text-muted;
+  }
+  .field {
+    @apply min-h-10 w-full rounded border border-line bg-white px-3 py-2 text-base sm:text-sm;
+  }
+  .grid-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .grid-table th {
+    @apply border-b border-line py-2 pr-4 align-bottom font-semibold;
+  }
+  .grid-table td {
+    @apply border-b border-line py-2 pr-4 align-top;
+  }
+  .grid-table .num {
+    @apply text-right tabular-nums;
+  }
+}
